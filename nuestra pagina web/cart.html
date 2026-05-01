@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Carrito de compras - Technology PIXEL" />
+    <title>Carrito - Technology PIXEL</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/p-.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="css/cart.css" rel="stylesheet" />
+    <link href="css/shared-nav.css" rel="stylesheet" />
+</head>
+<body id="page-top" class="light-mode" data-nav-active="cart">
+    <a class="visually-hidden focusable" href="#main-content">Saltar al contenido</a>
+    <header role="banner" aria-label="Encabezado principal">
+        <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" role="navigation" aria-label="Menu principal">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand fw-bold" href="index.html">Technology PIXEL</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Alternar navegacion">
+                    Menu <i class="bi-list" aria-hidden="true"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <form class="d-flex ms-auto me-4" id="searchForm" role="search" aria-label="Buscar en el sitio">
+                        <label for="searchInput" class="visually-hidden">Buscar</label>
+                        <input class="form-control me-2" id="searchInput" type="search" data-i18n="search.placeholder" data-i18n-attr="placeholder" aria-label="Buscar productos">
+                        <button class="btn btn-outline-primary" type="submit" aria-label="Enviar busqueda"><i class="bi-search" aria-hidden="true"></i></button>
+                    </form>
+                    <ul class="navbar-nav me-4 my-3 my-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="catalogo.html"><i class="bi-grid-fill me-1" aria-hidden="true"></i><span data-i18n="nav.catalog">Catalogo</span></a></li>
+                        <li class="nav-item"><a class="nav-link active" href="cart.html"><i class="bi-cart-fill me-1" aria-hidden="true"></i><span data-i18n="nav.cart">Carrito</span><span id="cartCount" class="badge bg-danger ms-1" style="display: none;">0</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="soporte.html"><i class="bi-headset me-1" aria-hidden="true"></i><span data-i18n="nav.support">Soporte</span></a></li>
+                        <li class="nav-item dropdown user-dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi-person-fill me-1" aria-hidden="true"></i><span data-i18n="nav.profile">Perfil</span>
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="userMenu">
+                                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#authModal" onclick="setAuthMode('login')"><i class="bi-box-arrow-in-right me-2"></i>Iniciar Sesion</a></li>
+                                <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#authModal" onclick="setAuthMode('signup')"><i class="bi-person-plus-fill me-2"></i>Registrarse</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <label for="langToggle" class="visually-hidden">Seleccionar idioma</label>
+                    <select id="langToggle" class="form-select form-select-sm me-2" aria-label="Seleccionar idioma">
+                        <option value="es">ES</option>
+                        <option value="en">EN</option>
+                    </select>
+                    <button id="darkModeToggle" class="btn btn-outline-secondary rounded-pill px-3" aria-label="Alternar modo oscuro">
+                        <i class="bi-moon-stars-fill" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" class="cart-page">
+        <div class="container px-4 px-lg-5">
+            <div class="cart-shell">
+                <section class="cart-main" aria-labelledby="cartTitle">
+                    <div class="cart-card">
+                        <div class="cart-card-header">
+                            <div>
+                                <p class="cart-kicker">Tu compra, lista para cerrar</p>
+                                <h1 id="cartTitle" class="cart-title" data-i18n="cart.title">Carrito de compras</h1>
+                            </div>
+                            <button class="link-button" id="clearCartBtn" type="button" data-i18n="cart.clear">Vaciar carrito</button>
+                        </div>
+
+                        <div class="cart-card-toolbar">
+                            <span id="cartToolbarSummary">0 articulos</span>
+                            <span class="cart-price-label" data-i18n="cart.price">Precio</span>
+                        </div>
+
+                        <div id="cartItems" class="cart-items" aria-live="polite"></div>
+
+                        <div class="cart-card-footer">
+                            <p class="cart-footer-subtotal">
+                                <span data-i18n="cart.subtotal">Subtotal</span> (<span id="cartFooterCount">0</span> <span data-i18n="cart.items">productos</span>):
+                                <strong id="cartFooterSubtotal">$0.00</strong>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <aside class="cart-sidebar">
+                    <div class="summary-card">
+                        <p class="summary-benefit">
+                            <i class="bi-truck"></i>
+                            <span>Envio rapido con tarifa fija nacional</span>
+                        </p>
+
+                        <p class="summary-subtotal">
+                            <span data-i18n="cart.subtotal">Subtotal</span> (<span id="summaryCount">0</span> <span data-i18n="cart.items">productos</span>):
+                            <strong id="summarySubtotal">$0.00</strong>
+                        </p>
+
+                        <button class="checkout-btn" id="checkoutBtn" type="button" data-i18n="cart.checkout">Proceder al pago</button>
+
+                        <div class="summary-breakdown">
+                            <div class="summary-row">
+                                <span data-i18n="cart.products">Productos</span>
+                                <span id="productsTotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span data-i18n="cart.shipping">Envio</span>
+                                <span id="shipping">$0.00</span>
+                            </div>
+                            <div class="summary-row total-row">
+                                <span data-i18n="cart.total_estimated">Total estimado</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+
+                        <a href="catalogo.html" class="continue-link" data-i18n="cart.continue">Seguir comprando</a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="cart-footer">
+        <div class="container px-4 px-lg-5">
+            <p class="mb-2">
+                <img src="assets/img/p-.png" alt="Technology PIXEL Logo" width="30" height="30" class="me-2">
+                &copy; Technology PIXEL. Todos los derechos reservados.
+            </p>
+            <p class="small mb-0">
+                <a href="soporte.html" data-i18n="nav.support">Soporte</a>
+                <span class="footer-separator">|</span>
+                <a href="#" data-i18n="footer.privacy">Privacidad</a>
+                <span class="footer-separator">|</span>
+                <a href="#" data-i18n="footer.terms">Terminos</a>
+            </p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="authModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header auth-modal-header p-4">
+                    <h3 class="text-white mb-0" id="authTitle" data-i18n="auth.title.login">Iniciar Sesion</h3>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="authForm">
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="email" type="email" placeholder="correo@ejemplo.com" data-i18n-attr="placeholder" data-i18n="auth.email.placeholder" required />
+                            <label for="email" data-i18n="auth.email.label">Correo Electronico</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input class="form-control" id="password" type="password" placeholder="Contrasena" data-i18n-attr="placeholder" data-i18n="auth.password.placeholder" required />
+                            <label for="password" data-i18n="auth.password.label">Contrasena</label>
+                        </div>
+                        <div id="nameField" class="form-floating mb-3 d-none">
+                            <input class="form-control" id="name" type="text" placeholder="Nombre" data-i18n-attr="placeholder" data-i18n="auth.name.placeholder" required />
+                            <label for="name" data-i18n="auth.name.label">Nombre</label>
+                        </div>
+                        <a href="#" class="d-block mb-3 small" id="forgotLink" data-i18n="auth.forgot">Olvidaste tu contrasena?</a>
+                        <button class="btn btn-primary w-100" type="submit" id="authBtn" data-i18n="auth.btn.login">Iniciar Sesion</button>
+                    </form>
+                    <hr class="my-3">
+                    <button class="btn btn-outline-danger w-100 mb-2"><i class="bi-google me-2"></i>Iniciar con Google</button>
+                    <button class="btn btn-outline-primary w-100"><i class="bi-apple me-2"></i>Iniciar con Apple</button>
+                    <p class="text-center mt-3 mb-0"><a href="#" id="switchAuth" data-i18n="auth.switch.signup">No tienes cuenta? Registrate</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/shared-nav.js"></script>
+    <script src="js/i18ne.js"></script>
+    <script src="js/scripts.js"></script>
+    <script src="js/cart.js"></script>
+
+<!-- Checkout Address Modal -->
+    <div class="modal fade checkout-modal" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="checkoutModalLabel">Revisión del pedido</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Products Review -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Elementos:</h6>
+                        <div id="checkoutProducts" class="border rounded p-3" style="max-height: 200px; overflow-y: auto;"></div>
+                    </div>
+                    
+                    <!-- Address Form -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-3">Agregar una dirección</h6>
+                        <p class="small text-muted mb-3">Introduzca una nueva dirección de envío. Ahorra tiempo. Autocompleta tu ubicación actual.</p>
+                        
+                        <form id="addressForm">
+                            <div class="row g-3">
+<div class="col-12">
+                                    <label class="form-label">País/Región</label>
+                                    <select class="form-select" id="country" required>
+                                        <option value="República Dominicana">República Dominicana</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Nombre completo (nombre y apellido)</label>
+                                    <input type="text" class="form-control" id="fullName" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Número de teléfono</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Dirección postal o apartado de correos</label>
+                                    <input type="text" class="form-control" id="address" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Apartamento, suite, unidad, edificio, piso, etc.</label>
+                                    <input type="text" class="form-control" id="address2">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Ciudad</label>
+                                    <input type="text" class="form-control" id="city" required>
+                                </div>
+<div class="col-md-6">
+                                    <label class="form-label">Provincia</label>
+                                    <select class="form-select" id="state" required>
+                                        <option value="">Seleccionar</option>
+                                        <option value="Santo Domingo">Santo Domingo</option>
+                                        <option value="Santiago">Santiago</option>
+                                        <option value="La Altagracia">La Altagracia</option>
+                                        <option value="La Vega">La Vega</option>
+                                        <option value="Puerto Plata">Puerto Plata</option>
+                                        <option value="Duarte">Duarte</option>
+                                        <option value="San Cristóbal">San Cristóbal</option>
+                                        <option value="La Romana">La Romana</option>
+                                        <option value="San Juan">San Juan</option>
+                                        <option value="San Pedro de Macorís">San Pedro de Macorís</option>
+                                        <option value="Escuela">Escuela</option>
+                                        <option value="Dajabón">Dajabón</option>
+                                        <option value="El Seibo">El Seibo</option>
+                                        <option value="Espaillat">Espaillat</option>
+                                        <option value="Azua">Azua</option>
+                                        <option value="Barahona">Barahona</option>
+                                        <option value="Bahoruco">Bahoruco</option>
+                                        <option value="Hermanas Mirabal">Hermanas Mirabal</option>
+                                        <option value="Independencia">Independencia</option>
+                                        <option value="Peravia">Peravia</option>
+                                        <option value="Polo">Polo</option>
+                                        <option value="Salcedo">Salcedo</option>
+                                        <option value="Sánchez">Sánchez</option>
+                                        <option value="Santiago Rodríguez">Santiago Rodríguez</option>
+                                        <option value="Valverde">Valverde</option>
+                                        <option value="Monte Cristi">Monte Cristi</option>
+                                        <option value="Santo Domingo Este">Santo Domingo Este</option>
+                                        <option value="Santo Domingo Oeste">Santo Domingo Oeste</option>
+                                        <option value="Santo Domingo Norte">Santo Domingo Norte</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Código postal</label>
+                                    <input type="text" class="form-control" id="zipCode" required>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Order Summary -->
+                    <div class="border rounded p-3 bg-light">
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="deliveryAddress" id="newAddress" value="new" checked>
+                            <label class="form-check-label" for="newAddress">
+                                Entregar a esta dirección
+                            </label>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Gastos de envío y manipulación:</span>
+                            <span id="checkoutShipping">$0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Impuesto estimado a recaudación:</span>
+                            <span id="checkoutTax">$0.00</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total del pedido:</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="placeOrderBtn">Realizar pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

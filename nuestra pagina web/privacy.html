@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Technology PIXEL</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/p-.png" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        p {
+            color: #cccccc;
+            line-height: 1.7;
+        }
+
+        .lang {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: none;
+            border: 1px solid #444;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            border-color: #4da3ff;
+        }
+
+        a {
+            color: #4da3ff;
+            text-decoration: none;
+        }
+
+        .back {
+            margin-top: 40px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="lang">
+            <button onclick="setLang('en')">EN</button>
+            <button onclick="setLang('es')">ES</button>
+        </div>
+
+        <!-- ENGLISH -->
+        <div id="en">
+            <h1>Privacy Policy</h1>
+
+            <p>At Technology PIXEL, we value your privacy and are committed to protecting your personal information.</p>
+
+            <p>We may collect data such as your name, email, and activity on the website to improve our services.</p>
+
+            <p>Your information will not be sold or shared, except when necessary to process transactions or comply with legal requirements.</p>
+
+            <p>We use cookies and similar technologies to enhance functionality and analyze usage.</p>
+
+            <p>We apply security measures to protect your data, although no system is completely secure.</p>
+
+            <p>Users may request access, correction, or deletion of their personal information.</p>
+
+            <p>By using this site, you agree to this Privacy Policy.</p>
+
+            <p>We may update this policy at any time.</p>
+        </div>
+
+        <!-- ESPAÑOL -->
+        <div id="es" style="display:none;">
+            <h1>Política de Privacidad</h1>
+
+            <p>En Technology PIXEL valoramos tu privacidad y protegemos tu información personal.</p>
+
+            <p>Podemos recopilar datos como nombre, correo y actividad en la web para mejorar nuestros servicios.</p>
+
+            <p>No vendemos ni compartimos información, excepto cuando es necesario para procesar transacciones o cumplir con la ley.</p>
+
+            <p>Usamos cookies para mejorar la experiencia y analizar el uso del sitio.</p>
+
+            <p>Aplicamos medidas de seguridad, aunque ningún sistema es totalmente seguro.</p>
+
+            <p>El usuario puede solicitar acceso, corrección o eliminación de sus datos.</p>
+
+            <p>Al usar este sitio, aceptas esta política de privacidad.</p>
+
+            <p>Podemos actualizar esta política en cualquier momento.</p>
+        </div>
+
+        <a href="index.html" class="back">← Back to Home</a>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.getElementById('en').style.display = (lang === 'en') ? 'block' : 'none';
+            document.getElementById('es').style.display = (lang === 'es') ? 'block' : 'none';
+        }
+    </script>
+
+</body>
+</html>

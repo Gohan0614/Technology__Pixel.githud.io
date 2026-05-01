@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Technology PIXEL</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/p-.png" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0d0d0d;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        p {
+            color: #cccccc;
+            line-height: 1.7;
+        }
+
+        .lang {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: none;
+            border: 1px solid #444;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            border-color: #4da3ff;
+        }
+
+        a {
+            color: #4da3ff;
+            text-decoration: none;
+        }
+
+        .back {
+            margin-top: 40px;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="lang">
+            <button onclick="setLang('en')">EN</button>
+            <button onclick="setLang('es')">ES</button>
+        </div>
+
+        <!-- ENGLISH -->
+        <div id="en">
+            <h1>Terms of Service</h1>
+
+            <p>Welcome to Technology PIXEL. By accessing and using our website, you agree to comply with these Terms of Service.</p>
+
+            <p>You agree to use this website only for lawful purposes and not attempt unauthorized access or disrupt its functionality.</p>
+
+            <p>All products, descriptions, images, and prices are subject to change without notice.</p>
+
+            <p>We reserve the right to cancel or refuse any order in case of errors, fraud, or suspicious activity.</p>
+
+            <p>Users must provide accurate and updated information when making purchases.</p>
+
+            <p>All payments are processed through secure methods. We do not store payment information.</p>
+
+            <p>Technology PIXEL is not responsible for any damages resulting from the use of this website.</p>
+
+            <p>We may update these terms at any time. Continued use of the site means acceptance of changes.</p>
+        </div>
+
+        <!-- ESPAÑOL -->
+        <div id="es" style="display:none;">
+            <h1>Términos de Servicio</h1>
+
+            <p>Bienvenido a Technology PIXEL. Al acceder y utilizar este sitio web, aceptas cumplir con estos Términos de Servicio.</p>
+
+            <p>Aceptas usar esta web solo con fines legales y no intentar accesos no autorizados ni afectar su funcionamiento.</p>
+
+            <p>Todos los productos, descripciones, imágenes y precios pueden cambiar sin previo aviso.</p>
+
+            <p>Nos reservamos el derecho de cancelar pedidos en caso de errores, fraude o actividad sospechosa.</p>
+
+            <p>El usuario debe proporcionar información correcta y actualizada al realizar compras.</p>
+
+            <p>Los pagos se procesan mediante métodos seguros. No almacenamos información de pago.</p>
+
+            <p>Technology PIXEL no se hace responsable de daños derivados del uso del sitio.</p>
+
+            <p>Podemos actualizar estos términos en cualquier momento. El uso continuo implica aceptación.</p>
+        </div>
+
+        <a href="index.html" class="back">← Back to Home</a>
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.getElementById('en').style.display = (lang === 'en') ? 'block' : 'none';
+            document.getElementById('es').style.display = (lang === 'es') ? 'block' : 'none';
+        }
+    </script>
+
+</body>
+</html>

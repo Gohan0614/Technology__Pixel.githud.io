@@ -1,0 +1,104 @@
+:root {
+    --shared-nav-bg: var(--navbar-bg, var(--nav-bg, rgba(255, 255, 255, 0.92)));
+    --shared-nav-border: var(--navbar-border, var(--border, rgba(148, 163, 184, 0.25)));
+    --shared-nav-text: var(--text-primary, var(--text, #1f2933));
+    --shared-nav-panel: var(--panel, #ffffff);
+    --shared-nav-shadow: var(--shadow, 0 10px 30px rgba(15, 23, 42, 0.08));
+}
+
+#mainNav.shared-nav {
+    background: var(--shared-nav-bg) !important;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--shared-nav-border);
+    box-shadow: var(--shared-nav-shadow);
+}
+
+#mainNav.shared-nav .navbar-brand,
+#mainNav.shared-nav .nav-link,
+#mainNav.shared-nav .dropdown-toggle,
+#mainNav.shared-nav .dropdown-item,
+#mainNav.shared-nav label {
+    color: var(--shared-nav-text) !important;
+}
+
+#mainNav.shared-nav .container {
+    gap: 1rem;
+}
+
+#mainNav.shared-nav .navbar-nav .nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+#mainNav.shared-nav .navbar-nav .nav-link i {
+    font-size: 1.1rem;
+    margin-right: 0 !important;
+}
+
+#mainNav.shared-nav .navbar-nav .nav-link.active {
+    font-weight: 700;
+}
+
+#mainNav.shared-nav .dropdown-menu {
+    min-width: 230px;
+    background: var(--shared-nav-panel);
+    border: 1px solid var(--shared-nav-border);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+#mainNav.shared-nav .navbar-collapse {
+    align-items: center;
+    gap: 1rem;
+}
+
+#mainNav.shared-nav .shared-nav-search {
+    flex: 1 1 440px;
+    max-width: 520px;
+    min-width: 280px;
+}
+
+#mainNav.shared-nav #searchInput {
+    width: 100%;
+    min-width: 0;
+    border-radius: 999px !important;
+}
+
+#mainNav.shared-nav .shared-nav-search .btn,
+#mainNav.shared-nav #langToggle,
+#mainNav.shared-nav #darkModeToggle {
+    border-radius: 999px !important;
+    flex-shrink: 0;
+}
+
+#mainNav.shared-nav #langToggle {
+    width: 92px;
+    min-width: 92px;
+}
+
+#mainNav.shared-nav .user-dropdown:hover .dropdown-menu,
+#mainNav.shared-nav .user-dropdown.show .dropdown-menu {
+    display: block;
+}
+
+@media (max-width: 991.98px) {
+#mainNav.shared-nav .navbar-collapse {
+        align-items: stretch;
+    }
+
+    .shared-nav-search {
+        margin: 1rem 0;
+        max-width: none;
+        width: 100%;
+    }
+
+    #mainNav.shared-nav #searchInput,
+    #mainNav.shared-nav #langToggle,
+    #mainNav.shared-nav #darkModeToggle {
+        width: 100%;
+    }
+}

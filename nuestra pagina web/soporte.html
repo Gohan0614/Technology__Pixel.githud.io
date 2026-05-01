@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Soporte a clientes - Technology PIXEL" />
+    <title>Soporte - Technology PIXEL</title>
+    <link rel="icon" type="image/x-icon" href="assets/img/p-.png" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link href="css/shared-nav.css" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-primary: linear-gradient(to bottom, #ffffff, #f4f7fb);
+            --text-primary: #1f2933;
+            --text-secondary: #6b7280;
+            --btn-bg: linear-gradient(135deg, #4f8cff, #7a5cff);
+            --navbar-bg: rgba(255, 255, 255, 0.9);
+            --navbar-border: rgba(255,255,255,0.18);
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        body.dark-mode {
+            --bg-primary: linear-gradient(to bottom, #1a1f2e, #0f1419);
+            --text-primary: #f0f4f8;
+            --text-secondary: #b0bcc8;
+            --navbar-bg: rgba(30, 40, 60, 0.9);
+            --navbar-border: rgba(255, 255, 255, 0.12);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        #mainNav.shared-nav .shared-nav-search {
+            flex: 1 1 auto;
+            max-width: 520px;
+        }
+
+        #mainNav.shared-nav #searchInput {
+            min-width: 360px;
+            max-width: 520px;
+            width: 100%;
+            border-radius: 999px !important;
+        }
+
+        #mainNav.shared-nav .shared-nav-search .btn {
+            border-radius: 999px !important;
+            flex-shrink: 0;
+        }
+
+        #mainNav.shared-nav #langToggle {
+            width: 90px;
+            min-width: 90px;
+            border-radius: 999px !important;
+            flex-shrink: 0;
+        }
+
+        #mainNav.shared-nav #darkModeToggle {
+            border-radius: 999px !important;
+            flex-shrink: 0;
+        }
+
+        .support-header {
+            background: linear-gradient(135deg, #4f8cff, #7a5cff);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .support-card {
+            background: var(--bg-primary);
+            border-radius: 18px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .support-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .support-icon {
+            font-size: 2.5rem;
+            color: #4f8cff;
+            margin-bottom: 1rem;
+        }
+
+        .ticket-item {
+            border-left: 4px solid #4f8cff;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(79, 140, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .badge-open {
+            background: #10b981;
+        }
+
+        .badge-closed {
+            background: #6b7280;
+        }
+
+        .form-control, .form-select {
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-primary {
+            background: var(--btn-bg);
+            border: none;
+            border-radius: 12px;
+            padding: 10px 24px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 140, 255, 0.3);
+        }
+
+        footer {
+            margin-top: 3rem;
+            padding: 2rem 0;
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 991.98px) {
+            #mainNav.shared-nav .shared-nav-search {
+                max-width: none;
+                width: 100%;
+            }
+
+            #mainNav.shared-nav #searchInput {
+                min-width: 0;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body data-nav-active="support" class="light-mode">
+    <!-- Navbar completo con modo oscuro -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav" role="navigation" aria-label="Menú principal">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+                <img src="assets/img/p-.png" alt="Technology PIXEL Logo" width="40" height="40" class="me-2">
+                <span>Technology PIXEL</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Alternar navegación">
+                Menu <i class="bi-list" aria-hidden="true"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <form class="d-flex ms-auto me-4" id="searchForm" role="search" aria-label="Buscar en el sitio">
+                    <label for="searchInput" class="visually-hidden">Buscar</label>
+                    <input class="form-control me-2" id="searchInput" type="search" placeholder="Buscar productos..." aria-label="Buscar productos">
+                    <button class="btn btn-outline-primary" type="submit" aria-label="Enviar búsqueda"><i class="bi-search" aria-hidden="true"></i></button>
+                </form>
+                <ul class="navbar-nav me-4 my-3 my-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi-house-fill me-1" aria-hidden="true"></i>Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html"><i class="bi-grid-fill me-1" aria-hidden="true"></i>Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html"><i class="bi-cart-fill me-1" aria-hidden="true"></i>Carrito<span id="cartCount" class="badge bg-danger ms-1" style="display: none;">0</span></a></li>
+                    <li class="nav-item"><a class="nav-link active" href="soporte.html"><i class="bi-headset me-1" aria-hidden="true"></i>Soporte</a></li>
+                    <li class="nav-item dropdown user-dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi-person-fill me-1" aria-hidden="true"></i>Perfil
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="userMenu">
+                            <li><a class="dropdown-item" href="login.html"><i class="bi-box-arrow-in-right me-2"></i>Iniciar sesión</a></li>
+                            <li><a class="dropdown-item" href="login.html#signup"><i class="bi-person-plus-fill me-2"></i>Registrarse</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <label for="langToggle" class="visually-hidden">Seleccionar idioma</label>
+                <select id="langToggle" class="form-select form-select-sm me-2" aria-label="Seleccionar idioma">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+                <button id="darkModeToggle" class="btn btn-outline-secondary rounded-pill px-3" aria-label="Alternar modo oscuro"><i class="bi-moon-stars-fill" aria-hidden="true"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="support-header">
+        <div class="container px-5">
+            <h1 class="display-4 fw-bold mb-2" data-support-i18n="support.title">Centro de Soporte</h1>
+            <p class="lead mb-0" data-support-i18n="support.subtitle">Estamos aqui para ayudarte. Resuelve tus dudas rapidamente.</p>
+        </div>
+    </div>
+
+    <main class="container px-5 py-5">
+        <section class="mb-5">
+            <h2 class="mb-4" data-support-i18n="support.help_heading">Como podemos ayudarte?</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="support-card text-center">
+                        <i class="bi-chat-dots support-icon"></i>
+                        <h5 data-support-i18n="support.quick.message.title">Enviar Mensaje</h5>
+                        <p class="small text-secondary" data-support-i18n="support.quick.message.desc">Contacta directamente con nuestro equipo</p>
+                        <a href="#contact-form" class="btn btn-primary btn-sm" data-support-i18n="support.quick.message.cta">Escribir</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="support-card text-center">
+                        <i class="bi-question-circle support-icon"></i>
+                        <h5 data-support-i18n="support.quick.faq.title">Preguntas Frecuentes</h5>
+                        <p class="small text-secondary" data-support-i18n="support.quick.faq.desc">Encuentra respuestas rapidas</p>
+                        <a href="#faq-section" class="btn btn-primary btn-sm" data-support-i18n="support.quick.faq.cta">Ver FAQ</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="support-card text-center">
+                        <i class="bi-ticket support-icon"></i>
+                        <h5 data-support-i18n="support.quick.tickets.title">Mis Tickets</h5>
+                        <p class="small text-secondary" data-support-i18n="support.quick.tickets.desc">Ve el estado de tus solicitudes</p>
+                        <a href="#tickets-section" class="btn btn-primary btn-sm" data-support-i18n="support.quick.tickets.cta">Ver Tickets</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="support-card text-center">
+                        <i class="bi-telephone support-icon"></i>
+                        <h5 data-support-i18n="support.quick.contact.title">Contacto Directo</h5>
+                        <p class="small text-secondary" data-support-i18n="support.quick.contact.desc">Llama o escribe a nuestro equipo</p>
+                        <a href="#contact-info" class="btn btn-primary btn-sm" data-support-i18n="support.quick.contact.cta">Contactar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-form" class="mb-5">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <h3 class="mb-4" data-support-i18n="support.form.title">Envia tu consulta</h3>
+                    <form id="supportForm" class="card p-4" style="border: none; box-shadow: var(--shadow);">
+                        <div class="mb-3">
+                            <label for="name" class="form-label" data-support-i18n="support.form.name">Nombre Completo</label>
+                            <input type="text" class="form-control" id="name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label" data-support-i18n="support.form.email">Correo Electronico</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="category" class="form-label" data-support-i18n="support.form.category">Categoria</label>
+                            <select class="form-select" id="category" required>
+                                <option selected disabled value="" data-support-i18n="support.form.category.placeholder">Selecciona una categoria</option>
+                                <option value="pedido" data-support-i18n="support.form.category.order">Problema con Pedido</option>
+                                <option value="producto" data-support-i18n="support.form.category.product">Calidad del Producto</option>
+                                <option value="envio" data-support-i18n="support.form.category.shipping">Envio y Entrega</option>
+                                <option value="cuenta" data-support-i18n="support.form.category.account">Problemas de Cuenta</option>
+                                <option value="devolucion" data-support-i18n="support.form.category.return">Devoluciones</option>
+                                <option value="otro" data-support-i18n="support.form.category.other">Otro</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label" data-support-i18n="support.form.message">Mensaje</label>
+                            <textarea class="form-control" id="message" rows="5" data-support-i18n="support.form.message.placeholder" data-support-i18n-attr="placeholder" placeholder="Describe tu problema..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-support-i18n="support.form.submit">Enviar Consulta</button>
+                    </form>
+                </div>
+                <div class="col-lg-4">
+                    <div id="contact-info" class="support-card">
+                        <h5 data-support-i18n="support.contact.title">Informacion de Contacto</h5>
+                        <div class="mt-3">
+                            <p><i class="bi-envelope me-2"></i><strong data-support-i18n="support.contact.email">Email:</strong></p>
+                            <p><a href="mailto:soporte@technologypixel.com" style="color: #4f8cff;">soporte@technologypixel.com</a></p>
+                        </div>
+                        <div class="mt-3">
+                            <p><i class="bi-telephone me-2"></i><strong data-support-i18n="support.contact.phone">Telefono:</strong></p>
+                            <p><a href="tel:+1234567890" style="color: #4f8cff;">+1 (234) 567-8900</a></p>
+                        </div>
+                        <div class="mt-3">
+                            <p><i class="bi-clock me-2"></i><strong data-support-i18n="support.contact.hours">Horario:</strong></p>
+                            <p data-support-i18n="support.contact.hours.value" data-support-i18n-attr="html">Lun - Vie: 9AM - 6PM<br>Sab: 10AM - 4PM<br>Dom: Cerrado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq-section" class="mb-5">
+            <h3 class="mb-4" data-support-i18n="support.faq.title">Preguntas Frecuentes</h3>
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" data-support-i18n="support.faq.q1">Cual es el tiempo de envio?</button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" data-support-i18n="support.faq.a1">El tiempo de envio es de 3-5 dias habiles para la Republica Dominicana. Los pedidos internacionales pueden tomar 7-14 dias dependiendo del destino.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" data-support-i18n="support.faq.q2">Cual es la politica de devoluciones?</button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" data-support-i18n="support.faq.a2">Aceptamos devoluciones dentro de 30 dias desde la compra. El producto debe estar en perfectas condiciones con embalaje original.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" data-support-i18n="support.faq.q3">Que metodos de pago aceptan?</button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" data-support-i18n="support.faq.a3">Aceptamos tarjetas de credito/debito, transferencias bancarias, billeteras digitales y PayPal.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" data-support-i18n="support.faq.q4">Tienen garantia en los productos?</button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body" data-support-i18n="support.faq.a4">Si, todos nuestros productos incluyen garantia del fabricante. Consulta los detalles en la ficha de cada producto.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tickets-section" class="mb-5">
+            <h3 class="mb-4" data-support-i18n="support.tickets.title">Historial de Tickets</h3>
+            <div id="ticketsContainer"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container px-5 text-center text-secondary">
+            <p class="mb-2">
+                <img src="assets/img/p-.png" alt="Technology PIXEL Logo" width="40" height="40" class="me-2">
+                &copy; Technology PIXEL. Todos los derechos reservados.
+            </p>
+            <p class="small">
+                <a href="#" style="color: var(--text-secondary);" data-support-i18n="support.footer.privacy">Privacidad</a> &middot;
+                <a href="#" style="color: var(--text-secondary);" data-support-i18n="support.footer.terms">Terminos</a> &middot;
+                <a href="index.html" style="color: var(--text-secondary);" data-support-i18n="support.footer.back">Volver a Inicio</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/shared-nav.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/scripts.js"></script>
+    <script>
+        const supportTranslations = {
+            es: {
+                "support.title": "Centro de Soporte",
+                "support.subtitle": "Estamos aqui para ayudarte. Resuelve tus dudas rapidamente.",
+                "support.help_heading": "Como podemos ayudarte?",
+                "support.quick.message.title": "Enviar Mensaje",
+                "support.quick.message.desc": "Contacta directamente con nuestro equipo",
+                "support.quick.message.cta": "Escribir",
+                "support.quick.faq.title": "Preguntas Frecuentes",
+                "support.quick.faq.desc": "Encuentra respuestas rapidas",
+                "support.quick.faq.cta": "Ver FAQ",
+                "support.quick.tickets.title": "Mis Tickets",
+                "support.quick.tickets.desc": "Ve el estado de tus solicitudes",
+                "support.quick.tickets.cta": "Ver Tickets",
+                "support.quick.contact.title": "Contacto Directo",
+                "support.quick.contact.desc": "Llama o escribe a nuestro equipo",
+                "support.quick.contact.cta": "Contactar",
+                "support.form.title": "Envia tu consulta",
+                "support.form.name": "Nombre Completo",
+                "support.form.email": "Correo Electronico",
+                "support.form.category": "Categoria",
+                "support.form.category.placeholder": "Selecciona una categoria",
+                "support.form.category.order": "Problema con Pedido",
+                "support.form.category.product": "Calidad del Producto",
+                "support.form.category.shipping": "Envio y Entrega",
+                "support.form.category.account": "Problemas de Cuenta",
+                "support.form.category.return": "Devoluciones",
+                "support.form.category.other": "Otro",
+                "support.form.message": "Mensaje",
+                "support.form.message.placeholder": "Describe tu problema...",
+                "support.form.submit": "Enviar Consulta",
+                "support.contact.title": "Informacion de Contacto",
+                "support.contact.email": "Email:",
+                "support.contact.phone": "Telefono:",
+                "support.contact.hours": "Horario:",
+                "support.contact.hours.value": "Lun - Vie: 9AM - 6PM<br>Sab: 10AM - 4PM<br>Dom: Cerrado",
+                "support.faq.title": "Preguntas Frecuentes",
+                "support.faq.q1": "Cual es el tiempo de envio?",
+                "support.faq.a1": "El tiempo de envio es de 3-5 dias habiles para la Republica Dominicana. Los pedidos internacionales pueden tomar 7-14 dias dependiendo del destino.",
+                "support.faq.q2": "Cual es la politica de devoluciones?",
+                "support.faq.a2": "Aceptamos devoluciones dentro de 30 dias desde la compra. El producto debe estar en perfectas condiciones con embalaje original.",
+                "support.faq.q3": "Que metodos de pago aceptan?",
+                "support.faq.a3": "Aceptamos tarjetas de credito/debito, transferencias bancarias, billeteras digitales y PayPal.",
+                "support.faq.q4": "Tienen garantia en los productos?",
+                "support.faq.a4": "Si, todos nuestros productos incluyen garantia del fabricante. Consulta los detalles en la ficha de cada producto.",
+                "support.tickets.title": "Historial de Tickets",
+                "support.tickets.login_required": "Inicia sesion para ver tus tickets de soporte.",
+                "support.tickets.login_cta": "Iniciar Sesion",
+                "support.tickets.empty": "No tienes tickets abiertos.",
+                "support.tickets.category": "Categoria:",
+                "support.tickets.date": "Fecha:",
+                "support.footer.privacy": "Privacidad",
+                "support.footer.terms": "Terminos",
+                "support.footer.back": "Volver a Inicio",
+                "support.alert.sent": "Consulta enviada. Te contactaremos pronto."
+            },
+            en: {
+                "support.title": "Support Center",
+                "support.subtitle": "We are here to help you. Resolve your questions quickly.",
+                "support.help_heading": "How can we help you?",
+                "support.quick.message.title": "Send Message",
+                "support.quick.message.desc": "Contact our team directly",
+                "support.quick.message.cta": "Write",
+                "support.quick.faq.title": "FAQ",
+                "support.quick.faq.desc": "Find quick answers",
+                "support.quick.faq.cta": "View FAQ",
+                "support.quick.tickets.title": "My Tickets",
+                "support.quick.tickets.desc": "Check the status of your requests",
+                "support.quick.tickets.cta": "View Tickets",
+                "support.quick.contact.title": "Direct Contact",
+                "support.quick.contact.desc": "Call or email our team",
+                "support.quick.contact.cta": "Contact",
+                "support.form.title": "Send your request",
+                "support.form.name": "Full Name",
+                "support.form.email": "Email",
+                "support.form.category": "Category",
+                "support.form.category.placeholder": "Select a category",
+                "support.form.category.order": "Order Issue",
+                "support.form.category.product": "Product Quality",
+                "support.form.category.shipping": "Shipping and Delivery",
+                "support.form.category.account": "Account Issues",
+                "support.form.category.return": "Returns",
+                "support.form.category.other": "Other",
+                "support.form.message": "Message",
+                "support.form.message.placeholder": "Describe your issue...",
+                "support.form.submit": "Send Request",
+                "support.contact.title": "Contact Information",
+                "support.contact.email": "Email:",
+                "support.contact.phone": "Phone:",
+                "support.contact.hours": "Hours:",
+                "support.contact.hours.value": "Mon - Fri: 9AM - 6PM<br>Sat: 10AM - 4PM<br>Sun: Closed",
+                "support.faq.title": "Frequently Asked Questions",
+                "support.faq.q1": "What is the shipping time?",
+                "support.faq.a1": "Shipping time is 3-5 business days for the Dominican Republic. International orders may take 7-14 days depending on destination.",
+                "support.faq.q2": "What is the return policy?",
+                "support.faq.a2": "We accept returns within 30 days of purchase. The product must be in perfect condition with original packaging.",
+                "support.faq.q3": "What payment methods do you accept?",
+                "support.faq.a3": "We accept credit/debit cards, bank transfers, digital wallets and PayPal.",
+                "support.faq.q4": "Do products include a warranty?",
+                "support.faq.a4": "Yes, all our products include the manufacturer's warranty. Check each product page for details.",
+                "support.tickets.title": "Ticket History",
+                "support.tickets.login_required": "Sign in to view your support tickets.",
+                "support.tickets.login_cta": "Sign In",
+                "support.tickets.empty": "You do not have any open tickets.",
+                "support.tickets.category": "Category:",
+                "support.tickets.date": "Date:",
+                "support.footer.privacy": "Privacy",
+                "support.footer.terms": "Terms",
+                "support.footer.back": "Back to Home",
+                "support.alert.sent": "Request sent. We will contact you soon."
+            }
+        };
+
+        function supportText(key) {
+            const lang = localStorage.getItem('lang') || 'es';
+            return supportTranslations[lang]?.[key] || supportTranslations.es[key] || key;
+        }
+
+        function applySupportTranslations() {
+            const lang = localStorage.getItem('lang') || 'es';
+            document.querySelectorAll('[data-support-i18n]').forEach(el => {
+                const key = el.getAttribute('data-support-i18n');
+                const attr = el.getAttribute('data-support-i18n-attr');
+                const text = supportTranslations[lang]?.[key] || supportTranslations.es[key] || key;
+
+                if (attr === 'placeholder') {
+                    el.setAttribute('placeholder', text);
+                } else if (attr === 'html') {
+                    el.innerHTML = text;
+                } else {
+                    el.textContent = text;
+                }
+            });
+        }
+
+        function syncSupportUser() {
+            const activeUser = window.authStore ? window.authStore.getCurrentUser() : null;
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+
+            if (!activeUser) {
+                nameInput.value = '';
+                emailInput.value = '';
+                nameInput.removeAttribute('readonly');
+                emailInput.removeAttribute('readonly');
+                return;
+            }
+
+            nameInput.value = activeUser.name || '';
+            emailInput.value = activeUser.email || '';
+            nameInput.setAttribute('readonly', 'readonly');
+            emailInput.setAttribute('readonly', 'readonly');
+        }
+
+        document.getElementById('supportForm').addEventListener('submit', event => {
+            event.preventDefault();
+            const activeUser = window.authStore ? window.authStore.getCurrentUser() : null;
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                category: document.getElementById('category').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toLocaleString(),
+                userEmail: activeUser ? activeUser.email : document.getElementById('email').value,
+                userName: activeUser ? (activeUser.name || '') : document.getElementById('name').value
+            };
+
+            const tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+            tickets.push({ ...data, id: Date.now(), status: 'open' });
+            localStorage.setItem('supportTickets', JSON.stringify(tickets));
+
+            (window.appUi || { notify(message) { window.alert(message); } }).notify(supportText('support.alert.sent'), { type: 'success', title: 'Soporte' });
+            document.getElementById('supportForm').reset();
+            syncSupportUser();
+            loadTickets();
+        });
+
+        function loadTickets() {
+            const activeUser = window.authStore ? window.authStore.getCurrentUser() : null;
+            const container = document.getElementById('ticketsContainer');
+
+            if (!activeUser) {
+                container.innerHTML = `<p class="text-secondary">${supportText('support.tickets.login_required')}</p>`;
+                return;
+            }
+
+            const tickets = JSON.parse(localStorage.getItem('supportTickets') || '[]');
+            const userTickets = tickets.filter(ticket => (ticket.userEmail || ticket.email || '').toLowerCase() === String(activeUser.email || '').toLowerCase());
+
+            if (userTickets.length === 0) {
+                container.innerHTML = `<p class="text-secondary">${supportText('support.tickets.empty')}</p>`;
+                return;
+            }
+
+            container.innerHTML = userTickets.map(ticket => `
+                <div class="ticket-item">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <h6 class="mb-1">Ticket #${ticket.id}</h6>
+                            <p class="small mb-0"><strong>${supportText('support.tickets.category')}</strong> ${ticket.category}</p>
+                        </div>
+                        <span class="badge ${ticket.status === 'open' ? 'badge-open' : 'badge-closed'}">${ticket.status.toUpperCase()}</span>
+                    </div>
+                    <p class="small mb-2"><strong>${supportText('support.tickets.date')}</strong> ${ticket.timestamp}</p>
+                    <p class="small">${ticket.message}</p>
+                </div>
+            `).join('');
+        }
+
+        window.addEventListener('storage', () => {
+            applySupportTranslations();
+            syncSupportUser();
+            loadTickets();
+        });
+
+        document.addEventListener('authStateChanged', () => {
+            syncSupportUser();
+            loadTickets();
+        });
+
+        document.addEventListener('languageChanged', () => {
+            applySupportTranslations();
+            loadTickets();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.i18n) {
+                window.i18n.init();
+            }
+            applySupportTranslations();
+            syncSupportUser();
+            loadTickets();
+
+            const langToggle = document.getElementById('langToggle');
+            if (langToggle) {
+                langToggle.addEventListener('change', () => {
+                    applySupportTranslations();
+                    loadTickets();
+                });
+            }
+        });
+    </script>
+    <script>
+        // Dark mode toggle and search for soporte
+        document.addEventListener('DOMContentLoaded', function() {
+            var darkModeToggle = document.getElementById('darkModeToggle');
+            if (darkModeToggle) {
+                darkModeToggle.addEventListener('click', function() {
+                    document.body.classList.toggle('dark-mode');
+                    var isDark = document.body.classList.contains('dark-mode');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                });
+            }
+            
+            // Apply saved theme
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            
+            // Search form handler
+            var searchForm = document.getElementById('searchForm');
+            if (searchForm) {
+                searchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var query = document.getElementById('searchInput').value.trim();
+                    if (query) {
+                        window.location.href = 'catalogo.html?search=' + encodeURIComponent(query);
+                    }
+                });
+            }
+            
+            // Language toggle
+            var langToggle = document.getElementById('langToggle');
+            if (langToggle) {
+                langToggle.value = localStorage.getItem('lang') || 'es';
+                langToggle.addEventListener('change', function() {
+                    localStorage.setItem('lang', this.value);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
